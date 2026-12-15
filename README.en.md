@@ -10,7 +10,7 @@ Force iPhone Duo's application use latest SDK to adaptive and supports iPhone Du
 > worse_query (patched in 27.3 beta 2) is kept as a fallback for older builds.
 
 # Install
-Download `ForceDuo-2.1-zh-Hans-unsigned.ipa` from Releases or directly from [releases/ForceDuo-2.1-zh-Hans-unsigned.ipa](releases/ForceDuo-2.1-zh-Hans-unsigned.ipa), then sign it with Sideloadly, AltStore, SideStore or any other tool.
+Download `ForceDuo-2.1-zh-Hans-unsigned.ipa` from Releases or directly from [ForceDuo-2.1-zh-Hans-unsigned.ipa](ForceDuo-2.1-zh-Hans-unsigned.ipa), then sign it with Sideloadly, AltStore, SideStore or any other tool.
 - iCloud Drive is **not** required: hotd0g forges its request from an iCloud Drive item when there is one. If there is none, or siriactionsd refuses it, Force Duo switches to a hidden file in its own Documents folder automatically.
 
 # Story

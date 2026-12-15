@@ -16,8 +16,8 @@ DerivedData/
 *.dSYM.zip
 *.xcarchive
 
-# Keep the published unsigned IPA in the repository
-!releases/*.ipa
+# Keep the published unsigned IPA in the repository root
+!ForceDuo-2.1-zh-Hans-unsigned.ipa
 
 # Swift Package Manager
 .build/

@@ -12,7 +12,7 @@ Force Duo 是一款面向 iPhone Duo 的适配工具，可让原本使用较旧 
 ## 下载与安装
 
 - 发布页面：[Releases · v2.1-zh-Hans](https://github.com/Q8918297/ForceDuoApp/releases/tag/v2.1-zh-Hans)
-- 仓库内安装包：[releases/ForceDuo-2.1-zh-Hans-unsigned.ipa](releases/ForceDuo-2.1-zh-Hans-unsigned.ipa)
+- 仓库内安装包：[ForceDuo-2.1-zh-Hans-unsigned.ipa](ForceDuo-2.1-zh-Hans-unsigned.ipa)
 - 文件名：`ForceDuo-2.1-zh-Hans-unsigned.ipa`（未签名，arm64）
 - Bundle ID：`com.34306.forceDuo`
 - 版本：`2.1 (3)`
@@ -21,7 +21,7 @@ Force Duo 是一款面向 iPhone Duo 的适配工具，可让原本使用较旧 
 
 安装步骤：
 
-1. 下载 `ForceDuo-2.1-zh-Hans-unsigned.ipa`（可从仓库内 `releases/` 目录或 Releases 页面下载）。
+1. 下载 `ForceDuo-2.1-zh-Hans-unsigned.ipa`（可从仓库根目录或 Releases 页面下载）。
 2. 使用 Sideloadly、AltStore、SideStore 或其他签名工具安装。
 3. 签名时确保配置包含 App Groups。如果签名工具自动改写了 App Group ID，Force Duo 会从当前签名的 entitlement 中读取实际 ID，无需手动修改源码。
 4. 安装完成后打开 Force Duo，按界面提示选择需要适配的应用并应用更改。
