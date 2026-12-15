@@ -28,8 +28,8 @@
     [self.view addSubview:self.web];
 
     self.label = [UILabel new]; self.label.numberOfLines = 0; self.label.textAlignment = NSTextAlignmentCenter; self.label.textColor = UIColor.whiteColor;
-    self.label.text = @"Refreshing SpringBoard…\nThe device may briefly return to the Lock Screen.";
-    UIButton *cancel = [UIButton buttonWithType:UIButtonTypeSystem]; [cancel setTitle:@"Cancel" forState:UIControlStateNormal]; cancel.tintColor = UIColor.whiteColor;
+    self.label.text = NSLocalizedString(@"Refreshing SpringBoard…\nThe device may briefly return to the Lock Screen.", nil);
+    UIButton *cancel = [UIButton buttonWithType:UIButtonTypeSystem]; [cancel setTitle:NSLocalizedString(@"Cancel", nil) forState:UIControlStateNormal]; cancel.tintColor = UIColor.whiteColor;
     [cancel addTarget:self action:@selector(cancel) forControlEvents:UIControlEventTouchUpInside];
     UIStackView *st = [[UIStackView alloc] initWithArrangedSubviews:@[self.label, cancel]]; st.axis = UILayoutConstraintAxisVertical; st.spacing = 18;
     st.translatesAutoresizingMaskIntoConstraints = NO; [self.view addSubview:st];
@@ -37,10 +37,10 @@
         [st.widthAnchor constraintLessThanOrEqualToAnchor:self.view.widthAnchor constant:-64]]];
 
     NSString *html = [NSString stringWithContentsOfURL:[NSBundle.mainBundle URLForResource:@"respring" withExtension:@"html"] encoding:NSUTF8StringEncoding error:nil];
-    if (!html) { self.label.text = @"respring.html is missing from the app bundle."; return; }
+    if (!html) { self.label.text = NSLocalizedString(@"respring.html is missing from the app bundle.", nil); return; }
     [self.web loadHTMLString:html baseURL:nil];
     __weak typeof(self) ws = self;      // no SpringBoard restart within 20 s: this OS build does not react to the technique
-    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(20 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ if (ws && !ws.stopped) { [ws stop]; ws.label.text = @"Respring did not finish.\nThis OS build may not support the technique."; } });
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(20 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ if (ws && !ws.stopped) { [ws stop]; ws.label.text = NSLocalizedString(@"Respring did not finish.\nThis OS build may not support the technique.", nil); } });
 }
 - (void)viewDidLayoutSubviews { [super viewDidLayoutSubviews]; [self startIfReady]; }
 - (void)webView:(WKWebView *)webView didFinishNavigation:(WKNavigation *)navigation { self.loaded = YES; [self startIfReady]; }
@@ -51,12 +51,12 @@
     dispatch_async(dispatch_get_main_queue(), ^{
         if (self.stopped || !self.web.window) return;
         [self.web setNeedsLayout]; [self.web layoutIfNeeded]; [CATransaction flush];
-        [self.web evaluateJavaScript:@"window.startNeoSpring()" completionHandler:^(id r, NSError *e) { if (e && !self.stopped) self.label.text = @"Respring could not start."; }];
+        [self.web evaluateJavaScript:@"window.startNeoSpring()" completionHandler:^(id r, NSError *e) { if (e && !self.stopped) self.label.text = NSLocalizedString(@"Respring could not start.", nil); }];
     });
 }
 - (void)stop { if (self.stopped) return; self.stopped = YES; [self.web evaluateJavaScript:@"window.stopNeoSpring && window.stopNeoSpring()" completionHandler:nil]; [self.web loadHTMLString:@"" baseURL:nil]; }
 - (void)cancel { [self stop]; [self dismissViewControllerAnimated:YES completion:nil]; }
-- (void)webViewWebContentProcessDidTerminate:(WKWebView *)webView { if (!self.stopped) self.label.text = @"The web content process ended before SpringBoard restarted."; }
+- (void)webViewWebContentProcessDidTerminate:(WKWebView *)webView { if (!self.stopped) self.label.text = NSLocalizedString(@"The web content process ended before SpringBoard restarted.", nil); }
 @end
 
 void respring_present(UIViewController *host) {

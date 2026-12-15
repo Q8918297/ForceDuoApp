@@ -156,7 +156,7 @@ struct Sidebar: View {
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text(verbatim: "NeoSpring").font(.subheadline.monospaced().weight(.semibold))
-                    Text(verbatim: "WebKit respring technique by neonmodder123, skadz108 and rooootdev; page from GestaltX / Ketamine (GPL-3.0).")
+                    Text("WebKit respring technique by neonmodder123, skadz108 and rooootdev; page from GestaltX / Ketamine (GPL-3.0).")
                         .font(.caption).foregroundStyle(.secondary)
                 }
             }

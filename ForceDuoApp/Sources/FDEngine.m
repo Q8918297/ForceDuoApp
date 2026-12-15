@@ -564,7 +564,7 @@ static NSArray<NSString *> *mappedStoreDirectories(NSMutableString *log) {
 + (NSString *)deviceModel {
     char model[64] = {0};
     size_t size = sizeof(model);
-    if (sysctlbyname("hw.machine", model, &size, NULL, 0) != 0) return @"unknown";
+    if (sysctlbyname("hw.machine", model, &size, NULL, 0) != 0) return NSLocalizedString(@"unknown", nil);
     return [NSString stringWithUTF8String:model];
 }
 
@@ -873,7 +873,7 @@ static BOOL validTriple(NSArray *v) {
             restored = restored && pwriteAll(fd, a + 6, 2, 6) && fsync(fd) == 0 &&
                 [readAll(fd, kMaxStore) isEqualToData:original];
             if (error) *error = fdErrorCoded(@"E15", 0, restored ? NSLocalizedString(@"The write could not be verified; the original bytes were restored.", nil) :
-                NSLocalizedString(@"The write failed and could not be restored. A backup is in Documents/Backups.", nil));
+                NSLocalizedString(@"The write failed and could not be restored. A backup is in Application Support/State/Backups.", nil));
             return nil;
         }
         FDV(_log, @"Applied, inode %llu.\n", (unsigned long long)live.st_ino); FDC(_log, @"w=%lu\n", (unsigned long)changed.count);

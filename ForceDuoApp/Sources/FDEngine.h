@@ -35,7 +35,7 @@ extern NSErrorDomain const FDErrorDomain;
 /// Read-only: copies the active store into Documents/Diagnostics with a layout report.
 - (nullable NSString *)exportDiagnostics:(NSError **)error;
 
-/// Lowest SDK each bundle ID had in the backups under Documents/Backups, limited to backups in
+/// Lowest SDK each bundle ID had in the backups under Application Support/State/Backups, limited to backups in
 /// which the app has the given bundle container UUID (bundleID -> container UUID).
 - (NSDictionary<NSString *, NSArray<NSNumber *> *> *)backupSDKsForContainers:(NSDictionary<NSString *, NSString *> *)containers;
 /// Names and sizes of the backups, to notice when there is something new to scan.
