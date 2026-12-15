@@ -16,6 +16,9 @@ DerivedData/
 *.dSYM.zip
 *.xcarchive
 
+# Keep the published unsigned IPA in the repository
+!releases/*.ipa
+
 # Swift Package Manager
 .build/
 .swiftpm/
